@@ -1,7 +1,9 @@
-flask
+﻿flask
 flask-sqlalchemy
 werkzeug
 joblib
 pandas
 scikit-learn
 gunicorn
+numpy
+scipy
