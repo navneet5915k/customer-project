@@ -1,0 +1,50 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+body { background:#f0f4f8; }
+
+/* ── Navbar ── */
+.navbar { background:#0D1B2A; padding:14px 30px; display:flex; justify-content:space-between; align-items:center; color:white; }
+.navbar span { font-size:16px; font-weight:bold; color:#14B8A6; }
+.navbar a { color:#CBD5E1; text-decoration:none; margin-left:20px; font-size:14px; }
+.navbar a:hover { color:#14B8A6; }
+
+/* ── Container ── */
+.container { max-width:900px; margin:30px auto; padding:0 20px; }
+
+/* ── Card ── */
+.card { background:white; padding:30px; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.08); margin-bottom:24px; }
+.card h2 { font-size:20px; color:#0D1B2A; margin-bottom:20px; }
+
+/* ── Form ── */
+label { display:block; font-size:13px; color:#64748B; margin-bottom:5px; margin-top:15px; }
+input, select { width:100%; padding:10px 14px; border:1px solid #E2E8F0; border-radius:8px; font-size:14px; background:#F8FAFC; }
+input:focus, select:focus { outline:none; border-color:#0D9488; }
+button { width:100%; padding:13px; margin-top:20px; background:#0D9488; color:white; font-size:15px; font-weight:bold; border:none; border-radius:8px; cursor:pointer; }
+button:hover { background:#0f766e; }
+
+/* ── Result ── */
+.result { background:white; padding:28px; text-align:center; border-top:4px solid #0D9488; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.08); }
+.result h2 { color:#0D1B2A; margin-bottom:10px; }
+.badge { display:inline-block; margin-top:16px; padding:12px 32px; background:#CCFBF1; color:#0D9488; font-size:22px; font-weight:bold; border-radius:50px; border:2px solid #0D9488; }
+
+/* ── Login ── */
+.login-box { max-width:420px; margin:80px auto; background:white; border-radius:12px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.10); }
+.login-header { background:#0D1B2A; padding:28px; text-align:center; color:white; }
+.login-header h1 { font-size:20px; }
+.login-header p { font-size:12px; color:#14B8A6; margin-top:6px; }
+.login-box form { padding:28px; }
+.btn-register { background:#1E293B; margin-top:10px; }
+.btn-register:hover { background:#0D1B2A; }
+.error-box { background:#FEE2E2; color:#DC2626; padding:10px 16px; margin:0 28px; border-radius:8px; font-size:13px; }
+
+/* ── Table ── */
+table { width:100%; border-collapse:collapse; font-size:13px; }
+thead tr { background:#0D1B2A; color:white; }
+th, td { padding:10px 14px; text-align:left; border-bottom:1px solid #E2E8F0; }
+tbody tr:hover { background:#F8FAFC; }
+.tag { background:#CCFBF1; color:#0D9488; padding:3px 10px; border-radius:20px; font-weight:bold; font-size:12px; }
+
+/* ── Dashboard Stats ── */
+.stats-row { display:flex; gap:16px; margin-bottom:24px; flex-wrap:wrap; }
+.stat-box { flex:1; background:white; padding:20px; border-radius:12px; text-align:center; box-shadow:0 4px 20px rgba(0,0,0,0.08); min-width:140px; }
+.stat-box h3 { font-size:32px; color:#0D9488; font-weight:bold; }
+.stat-box p { font-size:13px; color:#64748B; margin-top:6px; }

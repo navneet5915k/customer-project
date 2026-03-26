@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>History — Customer System</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+  <div class="navbar">
+    <span>🧠 Customer System</span>
+    <div>
+      <span>👤 {{ user }}</span>
+      <a href="/predict">Predict</a>
+      <a href="/history">History</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h2>📋 Prediction History</h2>
+
+      {% if predictions %}
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Age</th>
+            <th>Income</th>
+            <th>Spending</th>
+            <th>Result</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in predictions %}
+          <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.gender }}</td>
+            <td>{{ p.age }}</td>
+            <td>{{ p.income }}</td>
+            <td>{{ p.spending }}</td>
+            <td><span class="tag">{{ p.result }}</span></td>
+            <td>{{ p.date }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p style="color:#64748B;">
+        No predictions yet. Go to Predict page first!
+      </p>
+      {% endif %}
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Dashboard — Customer System</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="navbar">
+    <span>🧠 Customer System</span>
+    <div>
+      <span>👤 {{ user }}</span>
+      <a href="/predict">Predict</a>
+      <a href="/history">History</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <h3>{{ total }}</h3>
+        <p>Total Predictions</p>
+      </div>
+      <div class="stat-box">
+        <h3>{{ counts['High-Value'] }}</h3>
+        <p>💰 High-Value</p>
+      </div>
+      <div class="stat-box">
+        <h3>{{ counts['Churn Risk'] }}</h3>
+        <p>⚠️ Churn Risk</p>
+      </div>
+      <div class="stat-box">
+        <h3>{{ counts['Loyal'] }}</h3>
+        <p>✅ Loyal</p>
+      </div>
+      <div class="stat-box">
+        <h3>{{ counts['New Customer'] }}</h3>
+        <p>🆕 New Customer</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📊 Customer Category Chart</h2>
+      <canvas id="myChart" height="100"></canvas>
+    </div>
+
+  </div>
+
+  <script>
+    const ctx = document.getElementById('myChart');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['High-Value','Loyal','Churn Risk','Low Spender','New Customer'],
+        datasets: [{
+          label: 'Number of Customers',
+          data: [
+            {{ counts['High-Value'] }},
+            {{ counts['Loyal'] }},
+            {{ counts['Churn Risk'] }},
+            {{ counts['Low Spender'] }},
+            {{ counts['New Customer'] }}
+          ],
+          backgroundColor: [
+            '#0D9488','#14B8A6','#F59E0B','#64748B','#0284C7'
+          ],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  </script>
+
+</body>
+</html>

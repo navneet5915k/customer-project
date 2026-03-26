@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Predict — Customer System</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+  <div class="navbar">
+    <span>🧠 Customer System</span>
+    <div>
+      <span>👤 {{ user }}</span>
+      <a href="/predict">Predict</a>
+      <a href="/history">History</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h2>🔮 Predict Customer Category</h2>
+      <form action="/predict" method="POST">
+
+        <label>Customer Name</label>
+        <input type="text" name="name" placeholder="e.g. Rahul Sharma" required/>
+
+        <label>Gender</label>
+        <select name="gender">
+          <option value="0">Male</option>
+          <option value="1">Female</option>
+        </select>
+
+        <label>Age</label>
+        <input type="number" name="age" placeholder="e.g. 28" required/>
+
+        <label>Annual Income (k$)</label>
+        <input type="number" name="income" placeholder="e.g. 75" required/>
+
+        <label>Spending Score (1-100)</label>
+        <input type="number" name="spending" placeholder="e.g. 65" required/>
+
+        <button type="submit">🔮 Predict Category</button>
+      </form>
+    </div>
+
+    {% if prediction %}
+    <div class="result">
+      <h2>Prediction Result</h2>
+      <p>Customer: <strong>{{ name }}</strong></p>
+      <div class="badge">{{ emoji }} {{ prediction }}</div>
+      <p style="margin-top:12px; color:#64748B; font-size:13px;">
+        ✅ Saved to database!
+      </p>
+    </div>
+    {% endif %}
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Login — Customer System</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+  <div class="login-box">
+
+    <div class="login-header">
+      <h1>🧠 Customer Classification</h1>
+      <p>Group 25 | Project 2</p>
+    </div>
+
+    {% if error %}
+    <div class="error-box">⚠️ {{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+      <label>Username</label>
+      <input type="text" name="username" placeholder="Enter username" required/>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter password" required/>
+
+      <button type="submit" name="action" value="login">
+        🔐 Login
+      </button>
+
+      <button type="submit" name="action" value="register" class="btn-register">
+        📝 Register
+      </button>
+    </form>
+
+  </div>
+
+</body>
+</html>
+```
+
+Press **Ctrl + S**
+
+---
+
+## Also Check These 3 Files Exist 👇
+```
+templates\
+  ├── login.html       ← just created ✅
+  ├── index.html       ← already there ✅
+  ├── history.html     ← do you have this? ❓
+  └── dashboard.html   ← do you have this? ❓
+```
+
+---
+
+## Tell Me Which Files You Have Right Now
+
+Look at your VS Code left panel under `templates` folder and tell me:
+```
+login.html      → ✅ or ❌
+index.html      → ✅ or ❌
+history.html    → ✅ or ❌
+dashboard.html  → ✅ or ❌
